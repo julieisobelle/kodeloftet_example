@@ -1,3 +1,4 @@
+/* -- VARIABLES -- */
 :root {
   /* Farge variabler */
   --primaryColor: #fcc388ff; /* Peach */
@@ -5,6 +6,8 @@
   --accentColor: #ffffd1ff; /* Cream */
   --accentColorTwo: #fee5d0ff; /* Champagne pink*/
   --accentColorThree: #fff6edff; /* Seashell */
+  --darkColor: #0d0d0d;
+  --lightColor: #fdfdfd;
 
   /* Størrelse variabler */
   --smallSpace: 8px;
@@ -17,7 +20,7 @@
   --fontSize: 18px;
 }
 
-/* GENERAL */
+/* -- GLOBAL -- */
 * {
   box-sizing: border-box;
 }
@@ -25,6 +28,13 @@
 body {
   margin: 0;
   font-family: var(--fontFamily);
+  color: var(--darkColor);
+  background-color: var(--lightColor);
+}
+
+.section {
+  min-height: 90vh;
+  padding: 8px;
 }
 
 img {
@@ -49,18 +59,24 @@ img {
   display: none;
 }
 
-.section {
-  min-height: 90vh;
-  padding: 8px;
+
+.introText {
+  width: 50%;
+  text-align: center;
 }
 
-/* HEADER */
+.introImg {
+  width: 50%;
+}
+
+
+/* -- HEADER -- */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 16px;
-  background-color: lightgray;
+  background-color: var(--accentColorThree);
 }
 
 /* Nav */
@@ -71,7 +87,11 @@ img {
   list-style: none;
 }
 
-/* MAIN */
+.navListLink {
+  color: var(--darkColor);
+}
+
+/* -- MAIN -- */
 /* Hero */
 .sectionHero {
   display: flex;
@@ -86,28 +106,24 @@ img {
   justify-content: center;
 }
 
-.introText {
-  width: 50%;
-  text-align: center;
-}
-
-.introImg {
-  width: 50%;
-}
-
 .buttonOne {
   background-color: var(--primaryColor);
+  transform: background-color ease-in-out 0.5s 1s;
+  cursor: pointer;
 }
-.buttonOne:hover {
+.buttonOne:hover, .buttonOne:active {
   background-color: var(--accentColor);
 }
 
 .buttonTwo {
   background-color: var(--accentColor);
+  transform: background-color ease-in-out 0.5s 1s;
+  cursor: pointer;
 }
-.buttonTwo:hover {
+.buttonTwo:hover, .buttonTwo:active {
   background-color: var(--primaryColor);
 }
+
 /* About */
 .sectionAbout {
   display: flex;
@@ -122,15 +138,7 @@ img {
   justify-content: center;
 }
 
-.introText {
-  width: 50%;
-}
-
-.introImg {
-  width: 50%;
-}
-
-/* Project */
+/* Projects */
 .sectionProjects {
   display: flex;
   align-items: center;
@@ -153,7 +161,7 @@ img {
 /* In Between */
 .inBetween {
   height: 200px;
-  background-color: darkgray;
+  background-color: var(--accentColorThree);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -166,17 +174,17 @@ img {
   justify-content: center;
 }
 
-/* FOOTER */
+/* -- FOOTER -- */
 .footer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: lightgray;
+  background-color: var(--accentColorThree);
 }
 
-/* MEDIA */
-@media (max-width: 426px) {
+/* -- MEDIA -- */
+@media (max-width: 769px) {
   .heroIntro,
   .aboutIntro,
   .sectionProjects {
